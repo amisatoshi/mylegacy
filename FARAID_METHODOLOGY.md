@@ -1,9 +1,9 @@
 # Faraid Calculation — Methodology & Sources
 
 **App:** My Legacy — Islamic Estate Planner  
-**Version:** BETA (build ml-v7)  
-**Last reviewed:** March 2026  
-**Author:** Amisatoshi
+**Version:** BETA (build ml-v16)  
+**Last reviewed:** December 2026  
+**Author:** Amisatoshi (Ashik Usman)
 
 ---
 
@@ -56,181 +56,114 @@ The following classical works were used as reference points when designing the c
 
 ## 2. How the Calculation Works
 
-### 2.1 Step 1 — Deductions from the Gross Estate
+All shares are computed as **exact fractions** (no rounding until money amounts are shown), so results such as 16/27 or 3/13 match the textbook figures exactly.
 
-Before any Faraid distribution, the following are deducted from the gross estate in this order:
+### 2.1 Deductions from the Gross Estate
 
-1. **Funeral and burial expenses** (tajhīz wa-takfīn) — obligatory, deducted first
-2. **Outstanding debts** (duyūn) — all debts must be repaid before heirs receive anything
-3. **Wasiyyah** (bequest) — up to one-third of the remaining estate, only to non-heirs
+1. **Funeral and burial expenses** (tajhīz wa-takfīn)
+2. **Debts** (duyūn), including unpaid zakah and other obligations the testator lists
+3. **Wasiyyah** — capped at one-third of what remains after 1 and 2. A bequest above one-third, or to an heir, takes effect only with the other heirs' consent after death.
 
-The amount remaining after these deductions is the **net distributable estate**.
+> *"...after any bequest he may have made or any debt..."* — al-Nisa 4:11–12
 
-> *Quranic basis: "...after any bequest he may have made or any debt..."* — Surah al-Nisa, 4:11–12 (repeated four times in the verses, emphasising priority)
+### 2.2 Heirs the app models
 
-### 2.2 Step 2 — Fixed Shares (Farā'iḍ)
+Husband; up to four wives; sons; daughters; son's sons; son's daughters; father; mother; paternal grandfather; maternal grandmother; paternal grandmother; full, paternal (consanguine) and maternal (uterine) brothers and sisters.
 
-Fixed shares are assigned to Quranic heirs (aṣḥāb al-furūḍ) first. The app calculates the following:
+### 2.3 Exclusion (ḥajb)
 
-| Heir | Share with children | Share without children | Quranic source |
-|------|--------------------|-----------------------|----------------|
-| **Wife** | 1/8 | 1/4 | 4:12 |
-| **Husband** | 1/4 | 1/2 | 4:12 |
-| **Mother** | 1/6 | 1/3 (if no 2+ siblings) | 4:11 |
-| **Father** | 1/6 (fixed) | Full residual (aṣabah) | 4:11 |
-| **Paternal grandfather** | 1/6 (when father absent) | Full residual or muqāsama (see §2.4) | Scholarly consensus |
-| **Paternal grandmother** | 1/6 (when mother absent) | 1/6 | Scholarly consensus |
-| **Single daughter (no sons)** | 1/2 | — | 4:11 |
-| **Multiple daughters (no sons)** | 2/3 combined | — | 4:11 |
-| **Single sister (no brothers, no children, no father)** | 1/2 | — | 4:176 |
-| **Multiple sisters (same conditions)** | 2/3 combined | — | 4:176 |
+| Heir | Excluded by |
+|---|---|
+| Son's son / son's daughter | A son. Son's daughters are also excluded by two or more daughters unless a son's son is present |
+| Paternal grandfather | Father |
+| Maternal grandmother | Mother |
+| Paternal grandmother | Mother; father (Hanafi, Maliki, Shafiʿi — **not** Hanbali) |
+| Maternal siblings | Any child or son's child (male or female), father, paternal grandfather |
+| Full siblings | Son, son's son, father; paternal grandfather in the Hanafi school only |
+| Paternal siblings | As full siblings, plus a full brother, or a full sister inheriting as residuary with daughters. Paternal sisters are also excluded by two or more full sisters unless a paternal brother is present |
 
-**Mother's share with two or more siblings:** The mother's share reduces from 1/3 to 1/6 when the deceased had two or more siblings. This is the explicit Quranic ruling (4:11) and is agreed upon by all four madhabs.
+Excluded relatives are listed on the Heirs and Results screens with the reason. Siblings who are excluded still reduce the mother to 1/6 (ḥajb nuqṣān) — agreed by all four schools.
 
-**Mother's share — Umariyyatan (Maliki and Shafi'i only):** When the heirs are spouse + mother + father with no children and fewer than two siblings, the Maliki and Shafi'i schools reduce the mother's share further. See §2.5.
+### 2.4 Fixed shares (furūḍ)
 
-### 2.3 Step 3 — Awl (Proportional Reduction When Shares Exceed the Estate)
+| Heir | Share |
+|---|---|
+| Husband | 1/2; 1/4 with descendants |
+| Wife / wives | 1/4; 1/8 with descendants (shared equally) |
+| Mother | 1/3; 1/6 with descendants or 2+ siblings; 1/3 of the remainder in al-ʿUmariyyatan |
+| Father / grandfather | 1/6 with a male descendant; 1/6 + residue with female descendants only; residue otherwise |
+| Grandmother(s) | 1/6, shared if both qualify |
+| Daughters (no son) | 1/2 for one, 2/3 for two or more |
+| Son's daughters (no son, no son's son) | 1/2 or 2/3 if no daughters; 1/6 with one daughter (completing 2/3) |
+| Maternal siblings | 1/6 for one; 1/3 shared equally (male = female) for two or more |
+| Full sisters (no full brother) | 1/2 or 2/3; residuary (ʿaṣaba maʿa al-ghayr) with daughters |
+| Paternal sisters | 1/2 or 2/3; 1/6 with one full sister; residuary with daughters |
 
-Before calculating amounts, the app checks whether the sum of all fixed shares exceeds 1 (i.e., the total fractions exceed the estate). If so, **awl** (عول) is applied: every fixed-share fraction is divided by the total, proportionally reducing all shares so they sum to exactly 100% of the estate.
+### 2.5 Residuaries (ʿaṣaba), in order
 
-**Example:** Husband (1/2) + two full sisters (2/3) = 7/6. After awl: husband receives (1/2) ÷ (7/6) = 3/7 ≈ 42.9%; sisters receive (2/3) ÷ (7/6) = 4/7 ≈ 57.1%.
+Sons (+ daughters 2:1) → son's sons (+ son's daughters 2:1) → father → paternal grandfather → full brothers (+ full sisters 2:1) → full sisters with daughters → paternal brothers (+ paternal sisters 2:1) → paternal sisters with daughters.
 
-Awl is agreed upon by all four Sunni madhabs. When it is triggered, the app displays an explanatory notice in the Results step.
+### 2.6 ʿAwl
 
-> *Implementation:* `if (fixedSharesTotal > 1) { for each fixed-share heir: fraction = fraction / fixedSharesTotal }`
+If the fixed shares exceed the whole, every fixed share is reduced proportionally (all four schools). Examples in the test suite: husband + two full sisters (3/7, 4/7); husband + daughter + both parents (3/13, 6/13, 2/13, 2/13); al-Minbariyya, wife + two daughters + both parents (wife 1/9).
 
-### 2.4 Step 4 — Residual (Aṣabah) Distribution and Grandfather Muqāsama
+### 2.7 al-ʿUmariyyatan
 
-After fixed shares are assigned (and awl applied if needed), the remainder goes to the nearest aṣabah (agnatic residuary heir). The app applies the following hierarchy:
+Spouse + father + mother only: the mother takes one-third of what remains after the spouse (husband case: 1/2, 1/6, 1/3; wife case: 1/4, 1/4, 1/2). This ruling of ʿUmar is followed by **all four Sunni schools**; Ibn ʿAbbas alone gave the mother 1/3 of the whole. It does not apply when the grandfather replaces the father. *(Builds before v16 applied it to Maliki and Shafiʿi only — corrected.)*
 
-1. **Sons** — take the residual. Daughters alongside sons take half a son's share each (2:1 male:female ratio, per 4:11)
-2. **Father** — takes the residual when no children exist; takes his scaled 1/6 fixed share plus the residual when daughters but no sons exist
-3. **Paternal grandfather** — steps into the father's role when the father is absent, with madhab-dependent treatment when siblings are also present (see below)
-4. **Brothers and sisters** — take the residual collectively at 2:1, but only when there are no children, no father, and no grandfather (Hanafi), or no grandfather who outcompetes them (Maliki/Shafi'i/Hanbali)
+### 2.8 Grandfather with siblings
 
-#### Grandfather with Siblings — Madhab Differentiation
+- **Hanafi** (Abu Hanifa, following Abu Bakr): the grandfather excludes all full and paternal siblings.
+- **Maliki, Shafiʿi, Hanbali** (Zayd ibn Thabit): the grandfather shares with them as a brother (muqāsama), but takes the best of:
+  - with no fixed-share heirs: muqāsama or 1/3 of the estate;
+  - with fixed-share heirs: muqāsama of the remainder, 1/3 of the remainder, or 1/6 of the whole.
+- **Muʿādda:** paternal siblings are counted against the grandfather, then their portion passes to the full siblings; a single full sister takes up to 1/2 and any balance returns to the paternal siblings (e.g. grandfather 2/5, full sister 1/2, paternal brother 1/10).
+- **al-Akdariyya:** husband + mother + grandfather + one sister → 9/27, 6/27, 8/27, 4/27.
 
-This is the most significant point of inter-madhab disagreement in classical Faraid, and it is now fully implemented.
+### 2.9 al-Mushtaraka (al-Ḥimāriyya)
 
-| Madhab | Rule | Implementation |
-|--------|------|----------------|
-| **Hanafi** | Grandfather fully blocks (ḥijb) all brothers and sisters — they receive nothing | Grandfather takes all residual; siblings excluded |
-| **Maliki** | Muqāsama: grandfather takes the **better** of (a) 1/3 of the whole estate, or (b) his proportional share treating him as one brother (2 units). Brothers and sisters share the remainder at 2:1 | `gfAmount = max(netEstate/3, residual × 2/totalUnits)` |
-| **Shafi'i** | Same as Maliki | Same implementation |
-| **Hanbali** | Same as Maliki/Shafi'i | Same implementation |
+Husband + mother (or grandmother) + two or more maternal siblings + full brother(s): the fixed shares exhaust the estate. Hanafi and Hanbali: the full siblings receive nothing. Maliki and Shafiʿi: full and maternal siblings share the 1/3 equally.
 
-**Muqāsama worked examples:**
+### 2.10 Radd
 
-- Grandfather + 1 brother (Maliki): max(1/3, 2/4=1/2) → grandfather gets 1/2, brother gets 1/2
-- Grandfather + 2 brothers (Maliki): max(1/3, 2/6=1/3) → grandfather gets 1/3, brothers share 2/3
-- Grandfather + 3 brothers (Maliki): max(1/3, 2/8=1/4) → grandfather gets 1/3, brothers share 2/3
-
-When muqāsama is applied, the app displays an explanatory notice in the Results step contrasting the Hanafi and majority positions.
-
-### 2.5 Step 5 — Umariyyatan (The Two Cases of ʿUmar)
-
-When the heirs are **spouse + mother + father** with no children and fewer than two siblings, there is a classical disagreement on the mother's share:
-
-| Madhab | Mother's share | Example: husband + mother + father |
-|--------|---------------|-------------------------------------|
-| **Maliki, Shafi'i** | 1/3 of what remains *after* the spouse's share | Husband takes 1/2; mother takes 1/3 × (1 − 1/2) = **1/6**; father takes **1/3** |
-| **Hanafi, Hanbali** | 1/3 of the full estate (unmodified Quranic share) | Husband takes 1/2; mother takes **1/3**; father takes **1/6** |
-
-The two cases (umariyyatan) are: (1) husband + mother + father, and (2) wife + mother + father. They are named after Caliph ʿUmar ibn al-Khaṭṭāb, who is reported to have given this ruling.
-
-When umariyyatan is applied (Maliki or Shafi'i selected), the app displays an explanatory notice in the Results step.
-
-> *Implementation:* `if (isMalikiOrShafii && spouseExists && fatherAlive && !hasChildren && totalSiblings < 2) { motherShare = (1 − spouseShare) / 3 }`
-
-### 2.6 Step 6 — Radd (Return of Surplus)
-
-If, after distributing all fixed shares and the residual, there is still unclaimed estate (no aṣabah heir exists), the surplus is returned proportionally to all eligible heirs. This principle is called **radd** (رد).
-
-**The spouse is excluded from radd** in this app. This follows the majority opinion (Maliki, Shafi'i, Hanbali). The Hanafi school has a more nuanced position but also generally excludes the spouse from radd in the presence of other heirs.
-
-> *Implementation:* The remaining unclaimed amount is distributed proportionally to all heirs except the spouse, in proportion to their already-received shares.
+A surplus with no residuary heir is returned to the fixed-share heirs in proportion to their shares, spouses excluded — the Hanafi and Hanbali position, and the later (mutaʾakhkhirūn) Maliki and Shafiʿi position where there is no properly run Bayt al-Māl, as in the UK. Where only a spouse survives, the remainder is returned to the spouse, with a note to check for distant kindred (dhawū al-arḥām) first.
 
 ---
 
-## 3. Known Limitations and Honest Gaps
+## 3. Known Limitations
 
-### 3.1 Madhab Selector — Current Scope
-
-The madhab selector now produces genuinely different outputs for the following scenarios:
-
-- **Grandfather + siblings** — Hanafi blocks siblings; Maliki/Shafi'i/Hanbali apply muqāsama (§2.4)
-- **Umariyyatan** — Maliki/Shafi'i reduce the mother's share; Hanafi/Hanbali do not (§2.5)
-
-For all other scenarios not listed below as unsupported, the four schools produce the same result (the core Quranic shares are not in dispute between them), so a single implementation is correct across all madhabs.
-
-### 3.2 Unsupported Heir Types
-
-The following relatives are not included in the heirs input form and therefore cannot be modelled:
-
-- **Uterine (maternal half) siblings** — they have distinct Quranic shares (1/6 for one, 1/3 combined for two or more) and are not blocked by the same heirs as full or paternal siblings
-- **Grandchildren** (sons' sons, sons' daughters) — relevant when a son predeceases the testator; the son's children step into his position
-- **Paternal uncles and cousins** — relevant as remote aṣabah when all closer relatives are absent
-- **Dhul-arham** (distant relatives) — inherit only when no Quranic heirs or aṣabah exist; there is significant madhab disagreement on whether they inherit at all
-- **Multiple grandmothers** — both the paternal grandmother and maternal grandmother may qualify for 1/6, shared if both are present
-
-### 3.3 Non-Muslim Heirs
-
-The app does not ask about or model the religion of heirs. In classical fiqh, a non-Muslim does not inherit from a Muslim (and vice versa). The app assumes all listed heirs are Muslim. If a listed heir is non-Muslim, the user should not include them and should note this in their Will's "Other Instructions" section.
-
-### 3.4 Radd and the Spouse
-
-The radd implementation excludes the spouse. In rare Hanafi sub-opinions and in some contemporary applications, radd may be applied to the spouse in the complete absence of all other heirs. This edge case is not implemented.
-
-### 3.5 Grandfather Muqāsama — Hanbali Nuance
-
-The Hanbali school applies muqāsama in the same broad manner as Maliki and Shafi'i, but has additional sub-rules regarding the specific types of siblings (full vs paternal) who participate alongside the grandfather. The current implementation treats all brother/sister types uniformly in the muqāsama pool. This is a simplification that may not reflect every Hanbali sub-opinion precisely.
+- **Not modelled:** nephews, paternal uncles and cousins (remote residuaries), dhawū al-arḥām, great-grandchildren, the missing person (mafqūd), the unborn child (ḥaml), simultaneous deaths and successive deaths (munāsakha).
+- **Non-Muslim heirs** do not inherit from a Muslim in classical fiqh; leave them out of the heirs list.
+- **Adopted and stepchildren** are not heirs; provide for them through wasiyyah.
+- **Ibn Taymiyya and some later Hanbalis** prefer the Hanafi view on the grandfather; the app follows the official Hanbali madhab (Zayd's view).
 
 ---
 
-## 4. Available within the App
+## 4. Testing
 
-The following scenarios are correctly calculated across all four madhabs:
-
-- ✅ Spouse with children (wife 1/8 or husband 1/4)
-- ✅ Spouse without children (wife 1/4 or husband 1/2)
-- ✅ Mother's reduction with children or 2+ siblings
-- ✅ Mother's umariyyatan share (Maliki/Shafi'i) vs full 1/3 (Hanafi/Hanbali)
-- ✅ Father as fixed-share holder and aṣabah depending on children
-- ✅ Father taking 1/6 + residual when daughters but no sons are present
-- ✅ Daughters' fixed shares (1/2 or 2/3) when no sons
-- ✅ Sons + daughters as aṣabah at 2:1
-- ✅ Grandfather blocking siblings (Hanafi)
-- ✅ Grandfather sharing via muqāsama (Maliki/Shafi'i/Hanbali)
-- ✅ Siblings inheriting as aṣabah in the correct conditions
-- ✅ Awl applied when fixed shares exceed the estate (all madhabs)
-- ✅ Radd to eligible heirs when no aṣabah (spouse excluded)
-- ✅ Wasiyyah deducted before distribution
-- ✅ Debts and funeral costs deducted first
-- ✅ Explanatory notices in the UI when awl, muqāsama, or umariyyatan apply
+`tests/faraid.test.mjs` runs 37 textbook cases against every school they apply to (126 checks), including al-Minbariyya, al-Akdariyya, al-Mushtaraka, muʿādda and al-ʿUmariyyatan. It reads the engine straight from `source/index.html`, so it always tests the code that ships. Run it with `npm test`.
 
 ---
 
 ## 5. Planned Improvements
 
-| Feature | Priority | Notes |
-|---------|----------|-------|
-| Uterine (maternal half) siblings | Medium | Quranic shares differ from full/paternal siblings; not blocked by same heirs |
-| Grandchildren | Medium | Step into a predeceased son's position |
-| Paternal uncles and cousins | Low | Remote aṣabah; relevant only when all closer heirs absent |
-| Dhul-arham | Low | Complex; significant madhab disagreement on eligibility |
-| Hanbali muqāsama sub-rules | Low | Full/paternal sibling distinction alongside grandfather |
-| Radd to spouse (no other heirs) | Low | Rare Hanafi edge case |
+| Feature | Priority |
+|---|---|
+| Nephews, uncles and cousins as remote residuaries | Medium |
+| Dhawū al-arḥām (per madhab) | Low |
+| Review of rulings by a qualified scholar, recorded in this document | High |
 
 ---
 
 ## 6. Changelog
 
 | Version | Date | Changes |
-|---------|------|---------|
-| ml-v7 | March 2026 | Implemented awl (proportional reduction); implemented grandfather muqāsama for Maliki/Shafi'i/Hanbali; implemented umariyyatan for Maliki/Shafi'i; fixed father fraction bug under awl; added explanatory UI notices for all three |
-| ml-v6 | March 2026 | IHT awareness panel added to Faraid Results; reliefs checklist; Islamic planning considerations; override thresholds |
-| ml-v5 | March 2026 | Print via Blob URL (mobile fix); disclaimer modal; mandatory field validation on Will steps 1 and 3 |
-| ml-v4 | March 2026 | AES-256-GCM encryption; PinGate auth; multi-profile management; export/import |
+|---|---|---|
+| ml-v16 | December 2026 | Engine rewritten with exact fractions. Fixed: daughters no longer exclude brothers and sisters; sisters inherit as residuaries with daughters; ʿUmariyyatan applied in all four schools; grandfather keeps his 1/6 plus residue with daughters; full and paternal siblings separated; Zayd's three-way minimum, muʿādda and Akdariyya. Added: grandchildren through a son, maternal siblings, paternal grandmother (Hanbali rule), multiple wives, Mushtaraka, excluded-relative list, school-specific radd notes. IHT now deducts debts, funeral costs, the spouse's share and charitable wasiyyah, and tapers the residence band above £2m. Will gains a cover sheet, page footer and attestation clause |
+| ml-v7 | March 2026 | Awl; grandfather muqāsama; umariyyatan (Maliki/Shafiʿi only); UI notices |
+| ml-v6 | March 2026 | IHT awareness panel |
+| ml-v5 | March 2026 | Print via Blob URL; disclaimer modal; field validation |
+| ml-v4 | March 2026 | AES-256-GCM encryption; PinGate; profiles; export/import |
 
 ---
 

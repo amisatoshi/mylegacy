@@ -1,52 +1,65 @@
-# My Legacy — Islamic Estate Planner
-### *Plan with purpose. Leave with peace.*
-بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ  
+# My Legacy
 
+An Islamic Will creator and Faraid calculator that runs in your browser and keeps everything encrypted on your own device.
 
-Death is a certainty. What we leave behind — and how we leave it — is a trust (*amanah*) we owe to Allah, to our families, and to those who depend on us. Yet for most Muslim families, estate planning remains unfinished business: intentions are good, but the paperwork never gets done.  
-**My Legacy** changes that. It's a private, secure, offline-first Islamic estate planning app that guides you through creating a Shariah-compliant Will, calculating the correct Faraid inheritance shares for your heirs, and keeping everything organised in one place — for yourself and your whole family.  
-No subscriptions. No cloud accounts. No lawyers needed to get started. Just open the app, enter your password, and begin.
+**Use it:** [mylegacywills.com](https://www.mylegacywills.com) · **Status:** beta
 
-## Features
-🔐 **Private & Encrypted by Design**  
-Your data never leaves your device. Everything is protected with AES-256 encryption — the same standard used by banks — secured by a password only you know. Even if someone had access to your phone or computer, your estate data would be unreadable without your password.  
-👨‍👩‍👧‍👦 **Multi-Profile Family Management**  
-Create separate profiles for every family member — spouse, parents, children — each with their own independent Will and estate calculation. One app covers the whole family.  
-📜 **Islamic Will Creator**  
-Step-by-step guided Will creation covering everything that matters:
-* Personal details and declaration of faith (Shahada)
-* Funeral and burial wishes (including Ghusl, Kafan, Janazah, and cemetery preferences)
-* Outstanding Islamic obligations — Hajj, Zakah, Qard, Kaffarah
-* Appointment of Executors, Guardians, and Islamic Arbiters
-* Wasiyyah (charitable bequest, capped at one-third as per Shariah)
-* Waqf (charitable endowment)
-* Digital signature capture for testator and two witnesses
-* Full printable Will document, formatted for England & Wales
+بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
 
-⚖️ **Faraid Inheritance Calculator**  
-A rigorous Islamic inheritance calculator built on classical Sunni fiqh:
+## What it does
 
-* Supports all four madhabs — Hanafi, Maliki, Shafi'i, and Hanbali
-* Correctly applies Quranic fixed shares (*fara'id*), residuary (*asabah*), blocking (*hajb*), and return (*radd*)
-* Covers the full range of heirs: spouse, children, parents, grandparents, and siblings
-* Visual pie and bar charts showing each heir's share at a glance
-* Printable Faraid report for sharing with family or your solicitor
+- **Write a Will for England and Wales** in seven sections: personal details, declaration of faith, funeral and burial wishes, outstanding obligations (zakah, hajj, debts, kaffarah), executors, guardians and arbiters, wasiyyah and waqf. It prints with a cover sheet, numbered and dated pages, and a witness attestation clause, ready to sign in ink.
+- **Work out Faraid** under the Hanafi, Maliki, Shafiʿi or Hanbali school, with exact fractions. Covers spouses (up to four wives), children, grandchildren through a son, parents, both grandmothers, the paternal grandfather, and full, paternal and maternal siblings. Applies exclusion, ʿawl and radd, and the classic cases (al-ʿUmariyyatan, al-Akdariyya, al-Mushtaraka, al-Minbariyya, the grandfather with siblings). See [FARAID_METHODOLOGY.md](FARAID_METHODOLOGY.md).
+- **Estimate UK Inheritance Tax**, allowing for debts, the spouse's share, charitable wasiyyah, and the residence band with its taper.
+- **Keep several profiles**, and move them between devices with an encrypted backup file.
 
-💾 **Secure Backup & Restore**  
-Export your encrypted data as a single backup file and import it on any other device. Transfer between your phone, tablet, and desktop without any cloud service. Your backup is just as encrypted as the original — safe to store or share.  
-🔑 **Password Management**  
-Change your password at any time from Settings. If you ever need to start over, a secure reset option is available — with clear warnings that encrypted data cannot be recovered without the original password.  
-🌙 **Light & Dark Mode**  
-A clean, calm interface available in light and dark themes — designed to feel thoughtful and trustworthy, not clinical.  
-📱 **Works Everywhere**  
-Runs entirely in your browser — no installation required. Works on mobile, tablet, and desktop. Can be saved to your home screen for a native app experience. Works fully offline once loaded.
+## Privacy
 
-## Who Is This For?  
-My Legacy is for any Muslim who wants to fulfil their Islamic and legal obligations around estate planning — whether you're just getting started or updating an existing Will. It's especially valuable for:
+Data is encrypted with AES-256-GCM using a key derived from your password (PBKDF2, SHA-256, 100,000 iterations) and stored in the browser on your device. There is no account, server, analytics or cookies. React and the fonts load from public CDNs on first visit; after that the app works offline.
 
-* Heads of household planning for their family's future
-* Parents wanting to protect their children's guardianship
-* Anyone with assets, property, or savings to pass on
-* Families who want Shariah-compliant Faraid distribution handled correctly
+If you forget your password, your data can't be recovered.
 
-### *My Legacy is a planning tool to help you understand your obligations and prepare your documents. For legally binding advice, always consult a qualified solicitor. For fiqh validation of inheritance calculations, consult a qualified Mufti.*
+## Repository layout
+
+```
+source/index.html   The app source (React + JSX in one file). Edit this.
+dist/               What gets deployed to /app/ on the website (built from source/)
+site/               The landing page at the site root
+tests/              Faraid test cases, run against source/index.html
+scripts/build.mjs   Builds dist/app.js and updates the cache-busting hashes
+```
+
+## Development
+
+Requires Node.js 18 or later.
+
+```bash
+npm install      # installs esbuild
+npm test         # runs the Faraid test cases
+npm run build    # rebuilds dist/app.js and the service-worker cache version
+```
+
+To try it locally, serve `dist/` with any static server, for example `npx serve dist`. The service worker only runs over `https://` or `localhost`.
+
+## Deploying (Hostinger)
+
+The live site maps to the repo like this:
+
+```
+public_html/            <- contents of site/  (index.html, assets/)
+public_html/app/        <- contents of dist/
+```
+
+1. Upload the contents of `site/` to `public_html/` and the contents of `dist/` to `public_html/app/`, replacing existing files.
+2. Delete files the site no longer uses: `public_html/landing.html`, `public_html/default.php`, and the old icons `icon-144.png`, `icon-152.png` and `icon-384.png` in `public_html/app/icons/`.
+3. In hPanel, purge the cache (Website › Cache Manager › Purge all).
+
+Installed copies pick up the new version the next time they're opened online.
+
+## Disclaimer
+
+My Legacy helps you prepare documents; it isn't legal advice or a fatwa. Have your final Will checked by a solicitor, and ask a qualified scholar about unusual family situations. A Will is only valid in England and Wales once signed in ink in front of two witnesses who are present at the same time. See [DISCLAIMER.md](DISCLAIMER.md).
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

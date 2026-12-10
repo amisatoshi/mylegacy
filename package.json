@@ -1,0 +1,15 @@
+{
+  "name": "mylegacy",
+  "version": "1.16.0",
+  "private": true,
+  "description": "Private, encrypted Islamic Will creator and Faraid calculator (PWA)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/faraid.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

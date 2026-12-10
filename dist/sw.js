@@ -2,22 +2,27 @@
 // Cache-first strategy: all assets served from cache after first install
 // Update: bump CACHE_VERSION when deploying a new build
 
-const CACHE_VERSION = 'ml-v3-29bb2a06';
+const CACHE_VERSION = 'ml-v16-e264cbc4';
 const CACHE_NAME = CACHE_VERSION;
 
 // All assets to precache on install
 const PRECACHE_ASSETS = [
   './',
   './index.html',
-  './app.js',
+  './app.js?v=e264cbc4',
   './manifest.json',
   './mylegacylogo.png',
-  // CDN assets — cached on first fetch, served from cache thereafter
-  'https://unpkg.com/react@18/umd/react.production.min.js',
-  'https://unpkg.com/react-dom@18/umd/react-dom.production.min.js',
-  'https://unpkg.com/prop-types@15.8.1/prop-types.min.js',
-  'https://unpkg.com/recharts@2.8.0/umd/Recharts.js',
-  'https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/maskable-192.png',
+  './icons/maskable-512.png',
+  './icons/apple-touch-icon.png',
+  './icons/favicon-32.png',
+  // CDN assets — must match the <script> URLs in index.html exactly
+  'https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/prop-types/15.8.1/prop-types.min.js',
+  'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri&display=swap',
 ];
 
 // ── INSTALL: precache all assets ──────────────────────────────────────────────

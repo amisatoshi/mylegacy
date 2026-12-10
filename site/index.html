@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Legacy: Islamic Will and Faraid calculator</title>
+<meta name="description" content="Write an Islamic Will for England and Wales and work out Faraid shares under the Hanafi, Maliki, Shafi'i or Hanbali school. Free, open source and encrypted on your own device.">
+<meta name="theme-color" content="#0F2E2A">
+<link rel="canonical" href="https://www.mylegacywills.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.mylegacywills.com/">
+<meta property="og:title" content="My Legacy: Islamic Will and Faraid calculator">
+<meta property="og:description" content="Write your Islamic Will and see how your estate would be shared under Faraid. Free, open source, and encrypted on your own device.">
+<meta property="og:image" content="https://www.mylegacywills.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Amiri:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F2E2A; --teal:#17594F; --teal-2:#1F6E62; --brass:#B08A3E; --brass-lt:#D9BE84;
+  --paper:#F6F8F6; --mist:#E3EBE7; --text:#1B2422; --muted:#55625E; --line:#D5DFDA; --white:#FFFFFF;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--text);font:400 17px/1.6 'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-0.02em;line-height:1.1}
+p{margin:0}
+.skip{position:absolute;left:-999px;top:8px;background:var(--white);padding:8px 14px;z-index:20}
+.skip:focus{left:12px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;transition:background .15s,border-color .15s}
+.btn-primary{background:var(--brass-lt);color:var(--ink)}
+.btn-primary:hover{background:#E6CE98}
+.btn-ghost{color:#E7EFEC;border:1.5px solid rgba(231,239,236,.35)}
+.btn-ghost:hover{border-color:#E7EFEC}
+.btn-dark{background:var(--teal);color:var(--white)}
+.btn-dark:hover{background:var(--ink)}
+
+/* Nav */
+.nav{position:absolute;top:0;left:0;right:0;z-index:10}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand{display:flex;align-items:center;gap:12px;color:#F2F6F4;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-0.01em}
+.brand img{width:36px;height:36px;border-radius:10px}
+.brand small{font-size:12px;font-weight:600;color:var(--brass-lt);border:1px solid rgba(217,190,132,.5);border-radius:6px;padding:1px 6px;margin-left:2px}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.nav ul a{color:#C9D8D3;text-decoration:none;font-size:15px;font-weight:500}
+.nav ul a:hover{color:#fff}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media (max-width:900px){.nav ul{display:none}}
+@media (max-width:560px){.brand small{display:none}.nav .btn{padding:0 14px;white-space:nowrap}.nav .wrap{height:72px}.wrap{padding:0 20px}}
+main{overflow-x:clip}
+
+/* Hero */
+.hero{position:relative;background:var(--ink);color:#E7EFEC;overflow:hidden;padding:150px 0 0}
+.lattice{position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23B08A3E' stroke-width='1'%3E%3Cpath d='M27 27h42v42H27z'/%3E%3Cpath d='M48 18l30 30-30 30-30-30z'/%3E%3Cpath d='M48 0v18M48 78v18M0 48h18M78 48h18M0 0l27 27M96 0L69 27M0 96l27-27M96 96L69 69'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:96px 96px;opacity:.4;
+  -webkit-mask-image:radial-gradient(ellipse 55% 75% at 76% 55%,#000 0%,transparent 72%);
+          mask-image:radial-gradient(ellipse 55% 75% at 76% 55%,#000 0%,transparent 72%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero-copy{padding-bottom:110px}
+.bism{font-family:'Amiri',serif;font-size:26px;color:var(--brass-lt);margin-bottom:26px;direction:rtl;text-align:left;unicode-bidi:plaintext}
+.hero h1{font-size:clamp(40px,5.4vw,66px);font-weight:800;letter-spacing:-0.035em;line-height:1.02;color:#F6FAF8;max-width:15ch}
+.hero .lede{margin-top:26px;font-size:19px;line-height:1.6;color:#BFD0CA;max-width:34em}
+.hero .actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px}
+.hero .fine{margin-top:22px;font-size:14px;color:#93ABA4}
+
+/* Devices */
+.devices{position:relative;height:640px}
+.phone{position:absolute;bottom:-70px;border-radius:54px;padding:11px;box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06) inset}
+.phone .screen{position:relative;border-radius:44px;overflow:hidden;height:100%;display:flex;flex-direction:column}
+.phone .screen img{width:100%;height:auto;flex:none}
+.status{flex:none;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font-size:14px;font-weight:700;letter-spacing:-0.01em}
+.status svg{display:block}
+/* iPhone 17 Pro */
+.iphone{left:0;bottom:-110px;width:300px;height:640px;z-index:2;background:linear-gradient(145deg,#8F98A0 0%,#3E454C 18%,#262B30 50%,#4A525A 82%,#9AA3AB 100%)}
+.iphone .screen{background:#F5F1EA;color:#16211F}
+.iphone .island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:92px;height:27px;border-radius:14px;background:#050607;z-index:3}
+/* Pixel 10 Pro */
+.pixel{right:-10px;width:296px;height:612px;bottom:-20px;border-radius:44px;padding:10px;background:linear-gradient(160deg,#55605B 0%,#2A302D 30%,#1D2220 70%,#3B4440 100%)}
+.pixel .screen{border-radius:35px;background:#0E1A18;color:#E8EFEC}
+.pixel .status{padding:0 24px}
+.pixel .punch{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:#030404;box-shadow:0 0 0 2px #111;z-index:3}
+@media (max-width:1000px){
+  .hero{padding-top:120px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-copy{padding-bottom:30px}
+  .devices{height:520px;max-width:520px;margin:0 auto;width:100%}
+  .iphone{transform:scale(.82);transform-origin:bottom left;left:0}
+  .pixel{transform:scale(.82);transform-origin:bottom right}
+}
+@media (max-width:560px){
+  .devices{height:430px}
+  .iphone{transform:scale(.66)}
+  .pixel{transform:scale(.66)}
+}
+
+/* Sections */
+section{padding:110px 0}
+.sec-head{max-width:720px;margin-bottom:56px}
+.sec-head h2{font-size:clamp(32px,3.6vw,46px);letter-spacing:-0.03em}
+.sec-head p{margin-top:18px;font-size:18px;color:var(--muted);max-width:38em}
+
+/* Features */
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--text)}
+.feature{padding:34px 34px 6px 0}
+.feature + .feature{padding-left:34px;border-left:1px solid var(--line)}
+.feature svg{color:var(--teal);margin-bottom:22px}
+.feature h3{font-size:23px;margin-bottom:12px}
+.feature p{color:var(--muted);font-size:16.5px}
+.also{margin-top:46px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted);font-size:16px;max-width:52em}
+@media (max-width:860px){
+  .features{grid-template-columns:1fr}
+  .feature,.feature + .feature{padding:30px 0;border-left:0;border-top:1px solid var(--line)}
+  .feature:first-child{border-top:0}
+}
+
+/* Worked example */
+.example{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ex-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:70px;align-items:start}
+.ex-grid .sec-head{margin-bottom:0}
+.case{margin-top:28px;padding:20px 22px;background:var(--mist);border-radius:14px;font-size:16.5px;line-height:1.55}
+.case strong{display:block;margin-bottom:4px}
+.handled{margin-top:28px;font-size:15.5px;color:var(--muted)}
+.handled a{font-weight:600}
+table.shares{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.shares caption{text-align:left;font-weight:700;font-size:15px;color:var(--muted);padding-bottom:14px}
+.shares th{text-align:left;font-size:14px;font-weight:600;color:var(--muted);padding:0 0 12px;border-bottom:2px solid var(--text)}
+.shares td{padding:20px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.shares .num{text-align:right}
+.shares .heir{font-weight:700;font-size:18px}
+.shares .why{display:block;font-size:14.5px;color:var(--muted);font-weight:400;margin-top:2px}
+.frac{display:inline-block;min-width:48px;font-weight:700;font-size:22px;color:var(--teal);letter-spacing:-0.02em}
+.amt{font-weight:700;font-size:18px}
+.out td{color:var(--muted)}
+.out .heir{font-weight:600;color:var(--muted)}
+.shares tfoot td{border-bottom:0;font-weight:800;font-size:18px;padding-top:22px}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0 30px}
+.bar span:nth-child(1){width:12.5%;background:var(--brass)}
+.bar span:nth-child(2){width:50%;background:var(--teal)}
+.bar span:nth-child(3){width:37.5%;background:#7FAE9F}
+@media (max-width:960px){.ex-grid{grid-template-columns:1fr;gap:44px}}
+
+/* Printed will */
+.print-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
+.paper{position:relative;max-width:440px;margin:0 auto}
+.paper img{border-radius:4px;box-shadow:0 1px 0 #fff inset,0 30px 60px rgba(15,46,42,.18),0 2px 6px rgba(15,46,42,.08);transform:rotate(-1.5deg)}
+.paper::before{content:"";position:absolute;inset:14px -14px -14px 14px;background:#E9EEEB;border-radius:4px;transform:rotate(2deg);z-index:-1}
+.points{list-style:none;margin:30px 0 0;padding:0}
+.points li{padding:16px 0 16px 34px;border-top:1px solid var(--line);position:relative}
+.points li::before{content:"";position:absolute;left:4px;top:25px;width:12px;height:7px;border-left:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(-45deg)}
+.sign-note{margin-top:28px;padding-left:18px;border-left:3px solid var(--brass);color:var(--muted);font-size:16px}
+@media (max-width:900px){.print-grid{grid-template-columns:1fr;gap:50px}.paper{order:2}}
+
+/* Steps */
+.steps-sec{background:var(--ink);color:#E7EFEC}
+.steps-sec .sec-head p{color:#A9BDB7}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;counter-reset:s}
+.step{border-top:1px solid rgba(217,190,132,.45);padding-top:26px}
+.step .n{font-family:'Amiri',serif;font-size:44px;line-height:1;color:var(--brass-lt);display:block;margin-bottom:18px}
+.step h3{font-size:22px;color:#F6FAF8;margin-bottom:10px}
+.step p{color:#A9BDB7;font-size:16.5px}
+@media (max-width:860px){.steps{grid-template-columns:1fr;gap:34px}}
+
+/* Privacy */
+.priv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:start}
+.priv-grid .sec-head{margin-bottom:0}
+.facts{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.facts li{padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+.facts b{display:block;font-size:15px}
+.facts span{color:var(--muted);font-size:14.5px}
+pre.code{margin:0;background:#0C2420;color:#CFE0DA;border-radius:16px;padding:28px 30px;font:14px/1.75 ui-monospace,'SF Mono',Menlo,Consolas,monospace;overflow-x:auto}
+.code .c{color:#7E9C94}.code .k{color:var(--brass-lt)}.code .s{color:#9FD3C2}
+.cdn{margin-top:18px;font-size:14.5px;color:var(--muted)}
+@media (max-width:960px){.priv-grid{grid-template-columns:minmax(0,1fr);gap:44px}}
+.hero-grid>*,.ex-grid>*,.print-grid>*,.priv-grid>*{min-width:0}
+@media (max-width:520px){.facts{grid-template-columns:1fr}}
+
+/* Notice */
+.notice{padding:90px 0;background:var(--mist)}
+.notice h2{font-size:30px;margin-bottom:34px}
+.n-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px}
+.n-grid h3{font-size:17px;margin-bottom:8px}
+.n-grid p{font-size:15.5px;color:#3E4B47}
+.notice .more{display:inline-block;margin-top:34px;font-weight:600}
+@media (max-width:960px){.n-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.n-grid{grid-template-columns:1fr}}
+
+/* Closing */
+.closing{padding:120px 0;text-align:center}
+.closing h2{font-size:clamp(34px,4vw,52px);letter-spacing:-0.03em;max-width:16ch;margin:0 auto}
+.closing p{margin:20px auto 0;color:var(--muted);font-size:18px;max-width:32em}
+.closing .btn{margin-top:34px}
+
+footer{background:var(--ink);color:#93ABA4;font-size:14.5px;padding:44px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 36px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 26px}
+footer a{color:#C9D8D3;text-decoration:none}
+footer a:hover{color:#fff}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="assets/apple-touch-icon.png" alt="" width="36" height="36">My Legacy <small>Beta</small></a>
+    <ul>
+      <li><a href="#features">What it does</a></li>
+      <li><a href="#faraid">Faraid</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="https://github.com/amisatoshi/mylegacy">GitHub</a></li>
+    </ul>
+    <a class="btn btn-primary" href="/app/">Open the app</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="lattice" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="bism" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <h1 id="hero-title">An Islamic Will and Faraid calculator that stays on your phone.</h1>
+      <p class="lede">Draft a Will for England and Wales that follows your madhab, see exactly how your estate would be shared under Faraid, and check whether Inheritance Tax is likely to be due. Everything is encrypted on your own device, and there's no account to create.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/app/">Open the app</a>
+        <a class="btn btn-ghost" href="https://github.com/amisatoshi/mylegacy">View the source on GitHub</a>
+      </div>
+      <p class="fine">Free and open source. Works offline once it has loaded.</p>
+    </div>
+
+    <div class="devices" aria-hidden="true">
+      <div class="phone pixel">
+        <div class="screen">
+          <span class="punch"></span>
+          <div class="status">
+            <span>9:41</span>
+            <svg width="54" height="14" viewBox="0 0 54 14" fill="currentColor"><path d="M2 12h2V9H2zm4 0h2V7H6zm4 0h2V4h-2zm4 0h2V1h-2z"/><path d="M27 4.5a8 8 0 0 1 10 0l-1.2 1.3a6.2 6.2 0 0 0-7.6 0zm2.4 2.6a4.4 4.4 0 0 1 5.2 0L32 10z"/><rect x="40" y="2.5" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="42" y="4.5" width="7" height="5" rx="1"/></svg>
+          </div>
+          <img src="assets/screen-faraid.webp" alt="" width="824" height="1830">
+        </div>
+      </div>
+      <div class="phone iphone">
+        <div class="screen">
+          <span class="island"></span>
+          <div class="status">
+            <span>9:41</span>
+            <svg width="62" height="13" viewBox="0 0 62 13" fill="currentColor"><path d="M1 11h3V8H1zm5 0h3V6H6zm5 0h3V3h-3zm5 0h3V1h-3z"/><path d="M27 4a9 9 0 0 1 12 0l-1.4 1.5a7 7 0 0 0-9.2 0zm2.8 3a5 5 0 0 1 6.4 0L33 10.5z"/><rect x="43" y="1.5" width="16" height="10" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="45" y="3.5" width="12" height="6" rx="1.5"/><path d="M60.5 5v3" stroke="currentColor" stroke-opacity=".45" stroke-width="1.3"/></svg>
+          </div>
+          <img src="assets/screen-home.webp" alt="" width="804" height="1748">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" aria-labelledby="f-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="f-title">What you can do with it</h2>
+      <p>The app covers the three questions most families put off: what the Will says, who inherits what, and whether tax is due.</p>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg>
+        <h3>Write your Will</h3>
+        <p>Seven short sections: your details, funeral and burial wishes, outstanding obligations such as zakah or hajj, executors and guardians, wasiyyah and waqf. It prints a complete Will with a cover sheet, numbered pages and a witness clause.</p>
+      </div>
+      <div class="feature">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg>
+        <h3>Work out Faraid</h3>
+        <p>Enter the relatives who would survive you and choose Hanafi, Maliki, Shafiʿi or Hanbali. The app applies the exclusion rules, fixed shares, ʿawl and radd, and gives each heir's share as a fraction and in pounds.</p>
+      </div>
+      <div class="feature">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+        <h3>Check Inheritance Tax</h3>
+        <p>A UK estimate that allows for your spouse's share, a wasiyyah to charity and the residence band, so you know whether it's worth speaking to a tax adviser.</p>
+      </div>
+    </div>
+    <p class="also">Add it to your home screen and it opens like any other app, even without a connection. You can keep a separate profile for each person whose plans you're helping with, and move everything to a new phone or laptop with an encrypted backup file.</p>
+  </div>
+</section>
+
+<section id="faraid" class="example" aria-labelledby="x-title">
+  <div class="wrap ex-grid">
+    <div>
+      <div class="sec-head">
+        <h2 id="x-title">A worked example</h2>
+        <p>The calculator shows its working, so you can check the result with a scholar or explain it to your family.</p>
+      </div>
+      <div class="case">
+        <strong>The estate</strong>
+        £600,000 after funeral costs and debts. He is survived by his wife, one daughter, a full brother and a paternal half-brother.
+      </div>
+      <p class="handled">All four schools agree on this case. Where they differ, for example a grandfather alongside brothers or the Mushtaraka case, the app follows the school you choose and explains what the others would do. It also handles grandchildren through a son, maternal half-siblings, up to four wives, and the classic cases of al-ʿUmariyyatan, al-Akdariyya and al-Minbariyya. <a href="https://github.com/amisatoshi/mylegacy/blob/main/FARAID_METHODOLOGY.md">Read how the calculator works</a></p>
+    </div>
+    <div>
+      <div class="bar" role="img" aria-label="Wife one eighth, daughter one half, brother three eighths"><span></span><span></span><span></span></div>
+      <table class="shares">
+        <caption>How the £600,000 is shared</caption>
+        <thead><tr><th scope="col">Heir</th><th scope="col">Share</th><th scope="col" class="num">Amount</th></tr></thead>
+        <tbody>
+          <tr><td class="heir">Wife<span class="why">Fixed share, reduced from ¼ because there is a child</span></td><td><span class="frac">⅛</span></td><td class="num amt">£75,000</td></tr>
+          <tr><td class="heir">Daughter<span class="why">Fixed share for an only daughter</span></td><td><span class="frac">½</span></td><td class="num amt">£300,000</td></tr>
+          <tr><td class="heir">Full brother<span class="why">Takes what is left as the nearest male relative</span></td><td><span class="frac">⅜</span></td><td class="num amt">£225,000</td></tr>
+          <tr class="out"><td class="heir">Paternal half-brother<span class="why">Excluded by the full brother</span></td><td>None</td><td class="num">£0</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="2">Total</td><td class="num">£600,000</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="p-title">
+  <div class="wrap print-grid">
+    <div class="paper"><img src="assets/will-cover.webp" alt="Cover sheet of a printed Will reading Last Will and Testament of Alex Example, with document reference and spaces for the signing date" width="818" height="1151" loading="lazy"></div>
+    <div>
+      <div class="sec-head" style="margin-bottom:0">
+        <h2 id="p-title">The Will you print</h2>
+        <p>It's laid out the way a solicitor would expect to see it, and it's yours to take to one for review.</p>
+      </div>
+      <ul class="points">
+        <li>A cover sheet with your name, your madhab and a document reference</li>
+        <li>Every page numbered and dated, with a space for your initials</li>
+        <li>Faraid directions for the residue, with wasiyyah capped at one third</li>
+        <li>A standard attestation clause for your two witnesses</li>
+      </ul>
+      <p class="sign-note">The Will only becomes valid when you sign it in ink in front of two adult witnesses, both present at the same time, who then sign it too. Neither witness should inherit under the Will or be married to someone who does.</p>
+    </div>
+  </div>
+</section>
+
+<section class="steps-sec" aria-labelledby="s-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="s-title">From a blank page to a signed Will</h2>
+      <p>You can stop at any point and pick up where you left off.</p>
+    </div>
+    <ol class="steps" style="list-style:none;margin:0;padding:0">
+      <li class="step"><span class="n" aria-hidden="true">١</span><h3>Choose a password</h3><p>It encrypts everything you enter. Keep it somewhere safe: without it, nobody can open your data, including us.</p></li>
+      <li class="step"><span class="n" aria-hidden="true">٢</span><h3>Fill it in</h3><p>Work through the Will a section at a time, or go straight to the Faraid calculator. Your progress is saved as you go.</p></li>
+      <li class="step"><span class="n" aria-hidden="true">٣</span><h3>Print and sign</h3><p>Print the Will, sign it with your witnesses, and tell your executors where the original is kept.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="privacy" aria-labelledby="v-title">
+  <div class="wrap priv-grid">
+    <div>
+      <div class="sec-head">
+        <h2 id="v-title">Where your data goes</h2>
+        <p>Nowhere. The app runs in your browser and keeps your Will and calculations on your device, encrypted with a key made from your password. The key is never stored or sent anywhere.</p>
+      </div>
+      <ul class="facts">
+        <li><b>No account</b><span>Nothing to sign up for</span></li>
+        <li><b>No analytics</b><span>No tracking scripts or cookies</span></li>
+        <li><b>AES-256-GCM</b><span>Key derived with PBKDF2 and SHA-256</span></li>
+        <li><b>MIT licence</b><span>Audit it, or adapt it for your community</span></li>
+      </ul>
+    </div>
+    <div>
+<pre class="code" aria-label="Code excerpt showing how data is encrypted"><span class="c">// How My Legacy encrypts your data</span>
+<span class="k">const</span> key = <span class="k">await</span> crypto.subtle.deriveKey(
+  { name: <span class="s">"PBKDF2"</span>, salt, iterations: 100000,
+    hash: <span class="s">"SHA-256"</span> },
+  passwordKey,
+  { name: <span class="s">"AES-GCM"</span>, length: 256 },
+  <span class="k">false</span>, [<span class="s">"encrypt"</span>, <span class="s">"decrypt"</span>]
+);
+
+<span class="k">const</span> sealed = <span class="k">await</span> crypto.subtle.encrypt(
+  { name: <span class="s">"AES-GCM"</span>, iv }, key, yourData
+);
+<span class="c">// Saved on this device only</span></pre>
+      <p class="cdn">The first time you open the app it downloads React and its fonts from public CDNs. After that it runs offline, and nothing you type is sent anywhere. <a href="https://github.com/amisatoshi/mylegacy">Read the source</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="notice" aria-labelledby="n-title">
+  <div class="wrap">
+    <h2 id="n-title">Before you rely on it</h2>
+    <div class="n-grid">
+      <div><h3>It isn't legal advice</h3><p>My Legacy helps you prepare a Will. Have the final version checked by a solicitor, especially if you own property abroad, run a business or have children from more than one relationship.</p></div>
+      <div><h3>It isn't a fatwa</h3><p>The calculator follows classical Sunni fiqh. For unusual family situations, or if your heirs disagree, ask a qualified scholar.</p></div>
+      <div><h3>Your password can't be reset</h3><p>Your data is encrypted with it and we never see it. If you lose it, your data can't be recovered, so keep a backup.</p></div>
+      <div><h3>No warranty</h3><p>The software is provided as it is. We can't accept liability for decisions made using it or for any loss of data.</p></div>
+    </div>
+    <a class="more" href="https://github.com/amisatoshi/mylegacy/blob/main/DISCLAIMER.md">Read the full disclaimer</a>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="c-title">
+  <div class="wrap">
+    <h2 id="c-title">Make a start on your Will today</h2>
+    <p>It's free, it needs no account, and you can come back to it whenever you like.</p>
+    <a class="btn btn-dark" href="/app/">Open the app</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 My Legacy, a <a href="https://blockchainology.co.uk">Blockchainology</a> project</span>
+    <nav aria-label="Footer">
+      <a href="/app/">Open the app</a>
+      <a href="https://github.com/amisatoshi/mylegacy">GitHub</a>
+      <a href="https://github.com/amisatoshi/mylegacy/blob/main/FARAID_METHODOLOGY.md">Methodology</a>
+      <a href="https://github.com/amisatoshi/mylegacy/blob/main/DISCLAIMER.md">Disclaimer</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
